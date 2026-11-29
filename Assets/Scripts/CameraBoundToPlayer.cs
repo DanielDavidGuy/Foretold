@@ -17,7 +17,7 @@ public class CameraBoundToPlayer : MonoBehaviour
 
 	void OnTriggerExit2D(Collider2D collision)
 	{
-		if (collision.gameObject.TryGetComponent<Player>(out _)) cameraIsSet = false;
+		if (collision.CompareTag("Player")) cameraIsSet = false;
 	}
 
 	void Update()

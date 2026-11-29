@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour, Hurtable
 {
 	public int health {get; set;}
+	public static Player instance;
 	[SerializeField] private int startingHealth;
 	[SerializeField] public float maxSpeed, acceleration, friction, jumpForce, fallGravity, coyoteTime, dashForce, dashDuration, dashCooldown;
 	[SerializeField] private float paralysisTime, invincibilityTime;
@@ -36,6 +37,7 @@ public class Player : MonoBehaviour, Hurtable
 		health = startingHealth;
 		rb = GetComponent<Rigidbody2D>();
 		initialGravity = rb.gravityScale;
+		if (instance == null) instance = this;
 	}
 
 	void OnEnable()
@@ -109,10 +111,19 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		canAirDash = false;
 		friction *= 0.1f;
+		IgnoreEnemyCollisions(true);
 		yield return new WaitForSeconds(dashDuration);
 		friction /= 0.1f;
+		IgnoreEnemyCollisions(false);
 		yield return new WaitForSeconds(dashCooldown - dashDuration);
 		canAirDash = true;
+	}
+
+	private void IgnoreEnemyCollisions(bool ignore)
+	{
+		int layer1 = LayerMask.NameToLayer("Player");
+        int layer2 = LayerMask.NameToLayer("Enemies");
+        Physics2D.IgnoreLayerCollision(layer1, layer2, ignore);
 	}
 
 	IEnumerator CoyoteTime()
@@ -141,7 +152,7 @@ public class Player : MonoBehaviour, Hurtable
 
 	public void equipGem(Gem newGem)
 	{
-		if (equippedGem != null) equippedGem.DropGem();
+		if (equippedGem != null) equippedGem.DropGem(newGem.transform.position);
 		equippedGem = newGem;
 		newGem.ApplyEffects(this);
 	}

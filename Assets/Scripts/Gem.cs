@@ -2,56 +2,19 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public abstract class Gem : MonoBehaviour
+public abstract class Gem : InteractObject
 {
-    //variables 
-
-    public bool playerInRange;
-    protected Player player;
-    protected PlayerInput input;
-    protected InputAction collectAction;
-    
-    void Awake()
-	{
-		input = new PlayerInput();
-        collectAction = input.Player.Interact;
-    }
-
-	void OnEnable()
-	{
-		input.Player.Enable();
-	}
-
-	void OnDisable()
-	{
-		input.Player.Disable();
-	}
-    
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if(other.gameObject.TryGetComponent<Player>(out Player player))
-        {
-            playerInRange = true;
-            this.player = player;
-        }
-    }
-
-    void OnTriggerExit2D(Collider2D collision)
-    {
-        if (collision.gameObject.TryGetComponent<Player>(out _)) playerInRange = false;
-    }
-
     //calls player script of collecting gem
     void CollectGem()
     {
-        player.equipGem(this);
+        Player.instance.equipGem(this);
         gameObject.SetActive(false);
     }
 
-    public void DropGem()
+    public void DropGem(Vector3 newPosition)
     {
-        RemoveEffects(player);
-        transform.position = player.transform.position + new Vector3(2f, 0, 0);
+        RemoveEffects(Player.instance);
+        transform.position = newPosition;
         gameObject.SetActive(true);
         playerInRange = false;
     }
@@ -60,13 +23,11 @@ public abstract class Gem : MonoBehaviour
 
     protected abstract void RemoveEffects(Player player);
 
-    //checks if "C" key was pressed to collect gem, also rotates from y-axis
-    void Update()
+    protected override void Update()
     {
-        if(playerInRange == true && collectAction.WasPressedThisFrame()) CollectGem();
+        base.Update();
         transform.Rotate(new Vector3(0,45,0) * Time.deltaTime);
     }
 
-
-    
+    protected override void OnInteract() {CollectGem();}
 }
