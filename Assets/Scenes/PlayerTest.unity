@@ -1173,6 +1173,7 @@ MonoBehaviour:
   acceleration: 30
   friction: 5
   jumpForce: 22
+  fallGravity: 1
   coyoteTime: 0.08
   dashForce: 15
   dashDuration: 0.4

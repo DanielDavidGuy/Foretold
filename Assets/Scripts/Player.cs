@@ -7,7 +7,7 @@ public class Player : MonoBehaviour, Hurtable
 {
 	public int health {get; set;}
 	[SerializeField] private int startingHealth;
-	[SerializeField] public float maxSpeed, acceleration, friction, jumpForce, coyoteTime, dashForce, dashDuration, dashCooldown;
+	[SerializeField] public float maxSpeed, acceleration, friction, jumpForce, fallGravity, coyoteTime, dashForce, dashDuration, dashCooldown;
 	[SerializeField] private float paralysisTime, invincibilityTime;
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
@@ -21,7 +21,7 @@ public class Player : MonoBehaviour, Hurtable
 	private InputAction moveAction, jumpAction, attackAction;
 	private bool jumpRequested, airDashRequested;
 	public List<Vector2> additionalMovementVectors;
-
+	private float initialGravity;
 	public Gem equippedGem;
 	public bool hasAirDash, canAirDash;
 
@@ -35,6 +35,7 @@ public class Player : MonoBehaviour, Hurtable
 		canAirDash = true;
 		health = startingHealth;
 		rb = GetComponent<Rigidbody2D>();
+		initialGravity = rb.gravityScale;
 	}
 
 	void OnEnable()
@@ -61,18 +62,28 @@ public class Player : MonoBehaviour, Hurtable
 			rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
 		}
 
-		if (airDashRequested) {
-			rb.AddForce(Vector2.right * horizontalMovement * dashForce, ForceMode2D.Impulse);
-			airDashRequested = false;
-			StartCoroutine(DashCoroutine());
-		}
+		if (jumpRequested) Jump();
+		if (airDashRequested) AirDash(horizontalMovement);
+		AdjustGravity();
+	}
 
-		if (jumpRequested)
-		{
-			rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-			jumpRequested = false;
-		}
+	private void AirDash(float direction)
+	{
+		rb.AddForce(Vector2.right * direction * dashForce, ForceMode2D.Impulse);
+		airDashRequested = false;
+		StartCoroutine(DashCoroutine());
+	}
 
+	private void Jump()
+	{
+		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+		jumpRequested = false;
+	}
+
+	private void AdjustGravity()
+	{
+		if (rb.linearVelocityY >= 0) rb.gravityScale = initialGravity;
+		else rb.gravityScale = fallGravity * initialGravity;
 	}
 
 	private void CheckGrounded()
