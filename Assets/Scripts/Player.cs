@@ -8,8 +8,16 @@ public class Player : MonoBehaviour, Hurtable
 	public int health {get; set;}
 	public static Player instance;
 	[SerializeField] private int startingHealth;
-	[SerializeField] public float maxSpeed, acceleration, friction, jumpForce, fallGravity, coyoteTime, dashForce, dashDuration, dashCooldown;
-	[SerializeField] private float paralysisTime, invincibilityTime;
+	[Header("Physics")]
+	[SerializeField] public float maxSpeed;
+	[SerializeField] public float acceleration, friction, jumpForce, fallGravity, coyoteTime;
+	[Header("Damage")]
+	[SerializeField] private float paralysisTime;
+	[SerializeField] public float invincibilityTime;
+	[Header("Air Dash")]
+	[SerializeField] public float dashForce;
+	[SerializeField] public float dashDuration, dashCooldown;
+	[Header("Grounded Check")]
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
 	[SerializeField] private LayerMask groundLayer;
@@ -17,7 +25,6 @@ public class Player : MonoBehaviour, Hurtable
 	public bool canTakeDamage {get; set;}
 	public bool paralyzed {get; set;}
 	public Rigidbody2D rb {get; set;}
-	private int facingDirection;
 	private PlayerInput input;
 	private InputAction moveAction, jumpAction, attackAction;
 	private bool jumpRequested, airDashRequested;

@@ -4,9 +4,11 @@ using UnityEngine;
 public class Roamer : Enemy
 {
     protected float initialX, targetX;
-    [SerializeField] protected float speed, tilesToMove;
+	[Header("Roamer")]
+    [SerializeField] protected float speed;
+    [SerializeField] protected float tilesToMove;
     protected int movingDirection;
-    [SerializeField] protected bool stunlocked;
+    protected bool stunlocked;
     void Start()
     {
         initialX = transform.position.x;

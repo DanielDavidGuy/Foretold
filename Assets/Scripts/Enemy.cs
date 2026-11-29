@@ -5,16 +5,21 @@ public class Enemy : MonoBehaviour, Hurtable
 {
 	public int health {get; set;}
 	[SerializeField] private int startingHealth;
-	[SerializeField] private float friction, maxSpeed, knockbackForce;
+	[Header("Physics")]
+	[SerializeField] private float friction;
+	[SerializeField] private float maxSpeed, knockbackForce;
 	[SerializeField] private Vector2 knockbackAngle;
-	[SerializeField] private float paralysisTime, invincibilityTime;
+	[Header("Damage")]
+	[SerializeField] private float paralysisTime;
+	[SerializeField] private float invincibilityTime;
+	[Header("Grounded Check")]
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
 	[SerializeField] private LayerMask groundLayer;
 	public bool canTakeDamage {get; set;}
 	public bool paralyzed {get; set;}
 	public Rigidbody2D rb {get; set;}
-	public bool isGrounded;
+	protected bool isGrounded;
 
 	void Awake()
 	{
