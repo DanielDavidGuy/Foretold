@@ -21,6 +21,9 @@ public class Player : MonoBehaviour, Hurtable
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
 	[SerializeField] private LayerMask groundLayer;
+
+	[SerializeField] private Transform playerVisuals;
+
 	public bool isGrounded;
 	public bool canTakeDamage {get; set;}
 	public bool paralyzed {get; set;}
@@ -33,6 +36,9 @@ public class Player : MonoBehaviour, Hurtable
 	public Gem equippedGem;
 	public bool hasAirDash, canAirDash;
 
+	Animator Player_animator;
+
+
 	void Awake()
 	{
 		input = new PlayerInput();
@@ -43,6 +49,7 @@ public class Player : MonoBehaviour, Hurtable
 		canAirDash = true;
 		health = startingHealth;
 		rb = GetComponent<Rigidbody2D>();
+		Player_animator = GetComponentInChildren<Animator>();
 		initialGravity = rb.gravityScale;
 		if (instance == null) instance = this;
 	}
@@ -61,9 +68,13 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		if (paralyzed) return;
 
+
 		float horizontalMovement = moveAction.ReadValue<float>();
 		int facingDirection = (int) horizontalMovement;
 
+		if (horizontalMovement != 0) rb.AddForce(Vector2.right * horizontalMovement * acceleration);
+		else rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
+		ClampVelocity();
 		if (horizontalMovement != 0 && rb.linearVelocity.x * horizontalMovement < maxSpeed) {
 			rb.AddForce(Vector2.right * horizontalMovement * acceleration);
 		}
@@ -86,6 +97,7 @@ public class Player : MonoBehaviour, Hurtable
 	private void Jump()
 	{
 		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+		Player_animator.SetTrigger("Jump");
 		jumpRequested = false;
 	}
 
@@ -97,12 +109,29 @@ public class Player : MonoBehaviour, Hurtable
 
 	private void CheckGrounded()
 	{
-		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer))
+        {
+			isGrounded = true;
+		}
 		else StartCoroutine(CoyoteTime());
 	}
 
 	public void Update()
 	{
+		//copied this from calculate movement to be able to play the animation
+		float horizontalMovement = moveAction.ReadValue<float>();
+
+		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
+		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
+
+		//if not paralyzed and player is moving...
+		if (!paralyzed && horizontalMovement != 0)
+		{
+			//scale the player sprite(s) by horizontal movement (- or +)
+			Vector3 scale = playerVisuals.localScale;
+			scale.x = Mathf.Abs(scale.x) * Mathf.Sign(horizontalMovement);
+			playerVisuals.localScale = scale;
+		}
 		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
 		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
 	}
@@ -112,6 +141,9 @@ public class Player : MonoBehaviour, Hurtable
 		CheckGrounded();
 		CalculateMovement();
 		foreach (Vector2 vector in additionalMovementVectors) rb.linearVelocity += vector;
+
+		//sets the bool that returns the animation to walking/idle
+		Player_animator.SetBool("IsGrounded", isGrounded);
 	}
 
 	private IEnumerator DashCoroutine()
