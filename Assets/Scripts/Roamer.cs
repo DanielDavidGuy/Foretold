@@ -1,0 +1,39 @@
+using System;
+using UnityEngine;
+
+public class Roamer : Enemy
+{
+    protected float initialX, targetX;
+    [SerializeField] protected float speed, tilesToMove;
+    protected int movingDirection;
+    [SerializeField] protected bool stunlocked;
+    void Start()
+    {
+        initialX = transform.position.x;
+        targetX = initialX + tilesToMove;
+        if (tilesToMove > 0) movingDirection = 1;
+        else movingDirection = -1;
+    }
+
+    protected override void FixedUpdate()
+    {
+        CheckGrounded();
+        if (transform.position.x * movingDirection >= targetX * movingDirection) changeDirection();
+        if (!paralyzed && isGrounded) stunlocked = false;
+        if (!stunlocked) rb.linearVelocityX = speed * movingDirection;
+    }
+
+    public override void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
+	{
+        stunlocked = true;
+        if (Math.Sign(knockbackDirection.x) != movingDirection) changeDirection();
+	}
+
+    void changeDirection()
+    {
+        float temp = initialX;
+        initialX = targetX;
+        targetX = temp;
+        movingDirection *= -1;
+    }
+}

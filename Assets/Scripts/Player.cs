@@ -156,4 +156,9 @@ public class Player : MonoBehaviour, Hurtable
 		equippedGem = newGem;
 		newGem.ApplyEffects(this);
 	}
+
+	public void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
+	{
+		return;
+	}
 }

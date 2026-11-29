@@ -8,9 +8,13 @@ public class Enemy : MonoBehaviour, Hurtable
 	[SerializeField] private float friction, maxSpeed, knockbackForce;
 	[SerializeField] private Vector2 knockbackAngle;
 	[SerializeField] private float paralysisTime, invincibilityTime;
+	[SerializeField] private Transform groundCheck;
+	[SerializeField] private float groundCheckRadius = 0.2f;
+	[SerializeField] private LayerMask groundLayer;
 	public bool canTakeDamage {get; set;}
 	public bool paralyzed {get; set;}
 	public Rigidbody2D rb {get; set;}
+	public bool isGrounded;
 
 	void Awake()
 	{
@@ -44,9 +48,10 @@ public class Enemy : MonoBehaviour, Hurtable
 		ClampVelocity();
 	}
 
-	void FixedUpdate()
+	protected virtual void FixedUpdate()
 	{
 		CalculateMovement();
+		CheckGrounded();
 	}
 
 	void ClampVelocity()
@@ -59,5 +64,16 @@ public class Enemy : MonoBehaviour, Hurtable
 	public void Die()
 	{
 		Destroy(gameObject);
+	}
+
+	protected void CheckGrounded()
+	{
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
+		else isGrounded = false;
+	}
+
+	public virtual void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
+	{
+		return;
 	}
 }
