@@ -9,6 +9,7 @@ public class Roamer : Enemy
     [SerializeField] protected float tilesToMove;
     protected int movingDirection;
     protected bool stunlocked;
+
     void Start()
     {
         initialX = transform.position.x;
