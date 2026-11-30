@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class CameraBoundToPlayer : MonoBehaviour
 {
+	public static CameraBoundToPlayer instance;
 	[SerializeField] private Player player;
 	[SerializeField] private GameObject focus;
 	[SerializeField] private float cameraSpeed, cameraSettleRadius;
@@ -10,6 +11,7 @@ public class CameraBoundToPlayer : MonoBehaviour
 	
 	void Start()
 	{
+		instance = this;
 		cameraIsSet = true;
 		targetY = focus.transform.position.y;
 		transform.position = new Vector3(focus.transform.position.x, targetY, transform.position.z);
@@ -37,5 +39,10 @@ public class CameraBoundToPlayer : MonoBehaviour
 		Vector3 targetPosition = new Vector3(focus.transform.position.x, targetY, transform.position.z);
 		transform.position = Vector3.Lerp(transform.position, targetPosition, t);
 		cameraIsSet = Vector2.Distance(transform.position, targetPosition) < cameraSettleRadius;
+	}
+
+	public void manualUpdate()
+	{
+		cameraIsSet = false;
 	}
 }

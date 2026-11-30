@@ -9,12 +9,15 @@ public class Player : MonoBehaviour, Hurtable
 	public int health {get; set;}
 	public static Player instance;
 	[SerializeField] private int startingHealth;
+	[SerializeField] public Checkpoint lastCheckpoint;
 	[Header("Physics")]
 	[SerializeField] public float maxSpeed;
 	[SerializeField] public float acceleration, friction, jumpForce, fallGravity, coyoteTime;
 	[Header("Damage")]
 	[SerializeField] private float paralysisTime;
-	[SerializeField] public float invincibilityTime;
+	[SerializeField] public float invincibilityTime, respawnTime;
+	[SerializeField] private ParticleSystem deathParticlePrefab;
+    [SerializeField] protected Color particleColor;
 	[Header("Air Dash")]
 	[SerializeField] public float dashForce;
 	[SerializeField] public float dashDuration, dashCooldown;
@@ -184,7 +187,10 @@ public class Player : MonoBehaviour, Hurtable
 
 	public void Die()
 	{
-		Destroy(gameObject);
+        ParticleSystem particles = Instantiate(deathParticlePrefab, transform.position, Quaternion.identity);
+        var main = particles.main;
+        main.startColor = particleColor;
+		lastCheckpoint.RespawnPlayer(respawnTime);
 	}
 
 	public void equipGem(Gem newGem)
@@ -197,5 +203,12 @@ public class Player : MonoBehaviour, Hurtable
 	public void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
 	{
 		return;
+	}
+
+	public void RespawnStats()
+	{
+		health = startingHealth;
+		paralyzed = false;
+		canTakeDamage = true;
 	}
 }

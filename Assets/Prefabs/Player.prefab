@@ -806,6 +806,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   startingHealth: 3
+  lastCheckpoint: {fileID: 0}
   maxSpeed: 7.5
   acceleration: 30
   friction: 5
@@ -814,6 +815,9 @@ MonoBehaviour:
   coyoteTime: 0.08
   paralysisTime: 0.4
   invincibilityTime: 0.6
+  respawnTime: 3
+  deathParticlePrefab: {fileID: 5618271806480111948, guid: 7845c88a471d140648e9c18491dc639d, type: 3}
+  particleColor: {r: 0.6784314, g: 0.68235296, b: 0.6784314, a: 1}
   dashForce: 15
   dashDuration: 0.4
   dashCooldown: 0.5
