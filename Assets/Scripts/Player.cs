@@ -14,18 +14,12 @@ public class Player : MonoBehaviour
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
 	[SerializeField] private LayerMask groundLayer;
-
-	[SerializeField] private Transform playerVisuals;
-
 	public bool isGrounded;
 	private Rigidbody2D rb;
 	private PlayerInput input;
 	private InputAction moveAction, jumpAction;
 	private bool canTakeDamage, paralyzed, jumpRequested;
 	public List<Vector2> additionalMovementVectors;
-
-	Animator Player_animator;
-
 
 	void Awake()
 	{
@@ -36,6 +30,8 @@ public class Player : MonoBehaviour
 		canTakeDamage = true;
 		rb = GetComponent<Rigidbody2D>();
 		Player_animator = GetComponentInChildren<Animator>();
+		initialGravity = rb.gravityScale;
+		if (instance == null) instance = this;
 	}
 
 	void OnEnable()
@@ -52,12 +48,14 @@ public class Player : MonoBehaviour
 	{
 		if (paralyzed) return;
 
-
 		float horizontalMovement = moveAction.ReadValue<float>();
-
-		if (horizontalMovement != 0) rb.AddForce(Vector2.right * horizontalMovement * acceleration);
-		else rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
-		ClampVelocity();
+    
+		if (horizontalMovement != 0 && rb.linearVelocity.x * horizontalMovement < maxSpeed) {
+			rb.AddForce(Vector2.right * horizontalMovement * acceleration);
+		}
+		else {
+			rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
+		}
 
 		if (jumpRequested)
 		{
@@ -67,21 +65,15 @@ public class Player : MonoBehaviour
 
 			jumpRequested = false;
 		}
-	}
-	private void RequestJump()
+	private void Jump()
 	{
-		if (isGrounded)
-        {
-			jumpRequested = true;
-		}
+		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+		jumpRequested = false;
 	}
 
 	private void CheckGrounded()
 	{
-		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer))
-        {
-			isGrounded = true;
-		}
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
 		else StartCoroutine(CoyoteTime());
 	}
 
@@ -89,11 +81,6 @@ public class Player : MonoBehaviour
 	{
 		//copied this from calculate movement to be able to play the animation
 		float horizontalMovement = moveAction.ReadValue<float>();
-
-		if (jumpAction.WasPressedThisFrame() && isGrounded)
-        {
-			RequestJump();
-		}
 
 		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
 		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
@@ -106,6 +93,8 @@ public class Player : MonoBehaviour
 			scale.x = Mathf.Abs(scale.x) * Mathf.Sign(horizontalMovement);
 			playerVisuals.localScale = scale;
 		}
+		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
+		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
 	}
 
 	public void FixedUpdate()
@@ -113,9 +102,6 @@ public class Player : MonoBehaviour
 		CheckGrounded();
 		CalculateMovement();
 		foreach (Vector2 vector in additionalMovementVectors) rb.linearVelocity += vector;
-
-		//sets the bool that returns the animation to walking/idle
-		Player_animator.SetBool("IsGrounded", isGrounded);
 	}
 
 	IEnumerator CoyoteTime()
