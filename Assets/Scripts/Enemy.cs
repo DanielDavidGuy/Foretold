@@ -1,49 +1,44 @@
 using UnityEngine;
 using System.Collections;
 
-public class Enemy : MonoBehaviour, Hurtable
+public class Enemy : MonoBehaviour
 {
-	public int health {get; set;}
-	[SerializeField] private int startingHealth;
-	[Header("Physics")]
+	[SerializeField] private float health;
 	[SerializeField] private float friction;
-	[SerializeField] private float maxSpeed, knockbackForce;
-	[SerializeField] private Vector2 knockbackAngle;
-	[Header("Damage")]
-	[SerializeField] private float paralysisTime;
-	[SerializeField] private float invincibilityTime;
-	[Header("Grounded Check")]
-	[SerializeField] private Transform groundCheck;
-	[SerializeField] private float groundCheckRadius = 0.2f;
-	[SerializeField] private LayerMask groundLayer;
-	public bool canTakeDamage {get; set;}
-	public bool paralyzed {get; set;}
-	public Rigidbody2D rb {get; set;}
-	protected bool isGrounded;
+	[SerializeField] private float maxSpeed;
+	Rigidbody2D rb;
+	bool canTakeDamage = true;
+	bool paralyzed = false;
 
 	void Awake()
 	{
 		rb = GetComponent<Rigidbody2D>();
-		canTakeDamage = true;
-		health = startingHealth;
+	}
+	public void Hurt(int damage, Vector2 knockbackDirection, float knockbackForce)
+	{
+		if (canTakeDamage) StartCoroutine(TakeDamage(damage, knockbackDirection, knockbackForce));
 	}
 
-	public void RunCoroutineAfterDamage()
+	IEnumerator TakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
 	{
-		StartCoroutine(ResetAfterDamage());
-	}
-
-	IEnumerator ResetAfterDamage()
-	{
-		yield return new WaitForSeconds(paralysisTime);
+		canTakeDamage = false;
+		paralyzed = true;
+		rb.linearVelocity = Vector2.zero;
+		rb.AddForce(knockbackDirection * knockbackForce, ForceMode2D.Impulse);
+		health--;
+		if (health <= 0) Die();
+		yield return new WaitForSeconds(0.4f);
 		paralyzed = false;
-		yield return new WaitForSeconds(invincibilityTime - paralysisTime);
 		canTakeDamage = true;
 	}
 
 	void OnCollisionEnter2D(Collision2D collision)
 	{
-		KnockbackHelper.tryToHurt<Player>(collision.gameObject, gameObject.transform, knockbackAngle, knockbackForce);
+		Vector2 direction = (collision.transform.position - transform.position).normalized;
+		direction += new Vector2(0, 2f);
+		direction.Normalize();
+		Player player = collision.gameObject.GetComponent<Player>();
+		if (player != null) player.Hurt(0, direction, 10f);
 	}
 
 	void CalculateMovement()
@@ -53,10 +48,9 @@ public class Enemy : MonoBehaviour, Hurtable
 		ClampVelocity();
 	}
 
-	protected virtual void FixedUpdate()
+	void FixedUpdate()
 	{
 		CalculateMovement();
-		CheckGrounded();
 	}
 
 	void ClampVelocity()
@@ -66,19 +60,8 @@ public class Enemy : MonoBehaviour, Hurtable
 		rb.linearVelocity = velocity;
 	}
 	
-	public void Die()
+	void Die()
 	{
 		Destroy(gameObject);
-	}
-
-	protected void CheckGrounded()
-	{
-		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
-		else isGrounded = false;
-	}
-
-	public virtual void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
-	{
-		return;
 	}
 }

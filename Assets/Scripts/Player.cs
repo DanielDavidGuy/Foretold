@@ -3,21 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Player : MonoBehaviour, Hurtable
+public class Player : MonoBehaviour
 {
-	public int health {get; set;}
-	public static Player instance;
-	[SerializeField] private int startingHealth;
-	[Header("Physics")]
-	[SerializeField] public float maxSpeed;
-	[SerializeField] public float acceleration, friction, jumpForce, fallGravity, coyoteTime;
-	[Header("Damage")]
-	[SerializeField] private float paralysisTime;
-	[SerializeField] public float invincibilityTime;
-	[Header("Air Dash")]
-	[SerializeField] public float dashForce;
-	[SerializeField] public float dashDuration, dashCooldown;
-	[Header("Grounded Check")]
+	[SerializeField] private float health;
+	[SerializeField] private float maxSpeed;
+	[SerializeField] private float acceleration;
+	[SerializeField] private float friction;
+	[SerializeField] private float jumpForce;
+	[SerializeField] private float coyoteTime;
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
 	[SerializeField] private LayerMask groundLayer;
@@ -25,16 +18,11 @@ public class Player : MonoBehaviour, Hurtable
 	[SerializeField] private Transform playerVisuals;
 
 	public bool isGrounded;
-	public bool canTakeDamage {get; set;}
-	public bool paralyzed {get; set;}
-	public Rigidbody2D rb {get; set;}
+	private Rigidbody2D rb;
 	private PlayerInput input;
-	private InputAction moveAction, jumpAction, attackAction;
-	private bool jumpRequested, airDashRequested;
+	private InputAction moveAction, jumpAction;
+	private bool canTakeDamage, paralyzed, jumpRequested;
 	public List<Vector2> additionalMovementVectors;
-	private float initialGravity;
-	public Gem equippedGem;
-	public bool hasAirDash, canAirDash;
 
 	Animator Player_animator;
 
@@ -44,14 +32,10 @@ public class Player : MonoBehaviour, Hurtable
 		input = new PlayerInput();
 		moveAction = input.Player.Move;
 		jumpAction = input.Player.Jump;
-		attackAction = input.Player.Attack;
+		paralyzed = false;
 		canTakeDamage = true;
-		canAirDash = true;
-		health = startingHealth;
 		rb = GetComponent<Rigidbody2D>();
 		Player_animator = GetComponentInChildren<Animator>();
-		initialGravity = rb.gravityScale;
-		if (instance == null) instance = this;
 	}
 
 	void OnEnable()
@@ -70,41 +54,26 @@ public class Player : MonoBehaviour, Hurtable
 
 
 		float horizontalMovement = moveAction.ReadValue<float>();
-		int facingDirection = (int) horizontalMovement;
 
 		if (horizontalMovement != 0) rb.AddForce(Vector2.right * horizontalMovement * acceleration);
 		else rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
 		ClampVelocity();
-		if (horizontalMovement != 0 && rb.linearVelocity.x * horizontalMovement < maxSpeed) {
-			rb.AddForce(Vector2.right * horizontalMovement * acceleration);
+
+		if (jumpRequested)
+		{
+			rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+			//sets pff trigger that plays jump animation
+			Player_animator.SetTrigger("Jump");
+
+			jumpRequested = false;
 		}
-		else {
-			rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
+	}
+	private void RequestJump()
+	{
+		if (isGrounded)
+        {
+			jumpRequested = true;
 		}
-
-		if (jumpRequested) Jump();
-		if (airDashRequested) AirDash(horizontalMovement);
-		AdjustGravity();
-	}
-
-	private void AirDash(float direction)
-	{
-		rb.AddForce(Vector2.right * direction * dashForce, ForceMode2D.Impulse);
-		airDashRequested = false;
-		StartCoroutine(DashCoroutine());
-	}
-
-	private void Jump()
-	{
-		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-		Player_animator.SetTrigger("Jump");
-		jumpRequested = false;
-	}
-
-	private void AdjustGravity()
-	{
-		if (rb.linearVelocityY >= 0) rb.gravityScale = initialGravity;
-		else rb.gravityScale = fallGravity * initialGravity;
 	}
 
 	private void CheckGrounded()
@@ -121,6 +90,11 @@ public class Player : MonoBehaviour, Hurtable
 		//copied this from calculate movement to be able to play the animation
 		float horizontalMovement = moveAction.ReadValue<float>();
 
+		if (jumpAction.WasPressedThisFrame() && isGrounded)
+        {
+			RequestJump();
+		}
+
 		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
 		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
 
@@ -132,8 +106,6 @@ public class Player : MonoBehaviour, Hurtable
 			scale.x = Mathf.Abs(scale.x) * Mathf.Sign(horizontalMovement);
 			playerVisuals.localScale = scale;
 		}
-		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
-		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
 	}
 
 	public void FixedUpdate()
@@ -146,58 +118,40 @@ public class Player : MonoBehaviour, Hurtable
 		Player_animator.SetBool("IsGrounded", isGrounded);
 	}
 
-	private IEnumerator DashCoroutine()
-	{
-		canAirDash = false;
-		friction *= 0.1f;
-		IgnoreEnemyCollisions(true);
-		yield return new WaitForSeconds(dashDuration);
-		friction /= 0.1f;
-		IgnoreEnemyCollisions(false);
-		yield return new WaitForSeconds(dashCooldown - dashDuration);
-		canAirDash = true;
-	}
-
-	private void IgnoreEnemyCollisions(bool ignore)
-	{
-		int layer1 = LayerMask.NameToLayer("Player");
-        int layer2 = LayerMask.NameToLayer("Enemies");
-        Physics2D.IgnoreLayerCollision(layer1, layer2, ignore);
-	}
-
 	IEnumerator CoyoteTime()
 	{
 		yield return new WaitForSeconds(coyoteTime);
 		if (!Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = false;
 	}
 
-	public void RunCoroutineAfterDamage()
+	public void Hurt(int damage, Vector2 knockbackDirection, float knockbackForce)
 	{
-		StartCoroutine(ResetAfterDamage());
+		if (canTakeDamage) StartCoroutine(TakeDamage(damage, knockbackDirection, knockbackForce));
 	}
 
-	IEnumerator ResetAfterDamage()
+	IEnumerator TakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
 	{
-		yield return new WaitForSeconds(paralysisTime);
+		canTakeDamage = false;
+		paralyzed = true;
+		rb.linearVelocity = Vector2.zero;
+		rb.AddForce(knockbackDirection * knockbackForce, ForceMode2D.Impulse);
+		health--;
+		if (health <= 0) Die();
+		yield return new WaitForSeconds(0.4f);
 		paralyzed = false;
-		yield return new WaitForSeconds(invincibilityTime - paralysisTime);
+		yield return new WaitForSeconds(0.6f);
 		canTakeDamage = true;
 	}
 
-	public void Die()
+	void ClampVelocity()
+	{
+		Vector2 velocity = rb.linearVelocity;
+		velocity.x = Mathf.Clamp(velocity.x, -maxSpeed, maxSpeed);
+		rb.linearVelocity = velocity;
+	}
+
+	void Die()
 	{
 		Destroy(gameObject);
-	}
-
-	public void equipGem(Gem newGem)
-	{
-		if (equippedGem != null) equippedGem.DropGem(newGem.transform.position);
-		equippedGem = newGem;
-		newGem.ApplyEffects(this);
-	}
-
-	public void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce)
-	{
-		return;
 	}
 }
