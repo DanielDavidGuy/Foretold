@@ -18,6 +18,12 @@ public class Sign : InteractObject
     protected int currentLine;
     protected Coroutine dialogueCoroutine;
 
+    void Start()
+    {
+        dialogueBox = Dialogue.dialogueBoxInstance.gameObject;
+        dialogueText = Dialogue.textboxInstance;
+    }
+
     protected override void OnInteract()
     {
         if (interacting) return;

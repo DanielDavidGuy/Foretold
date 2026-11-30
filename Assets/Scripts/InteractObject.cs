@@ -1,16 +1,21 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public abstract class InteractObject : MonoBehaviour
 {
+    [SerializeField] protected TMP_Text tooltip;
+    [SerializeField] protected bool showTooltip;
+    [SerializeField] protected string tooltipDescription;
     protected bool playerInRange;
     protected PlayerInput input;
     protected InputAction interactAction;
     
-    protected void Awake()
+    protected virtual void Awake()
 	{
 		input = new PlayerInput();
         interactAction = input.Player.Interact;
+        if (tooltip != null) tooltip.SetText(interactAction.GetBindingDisplayString(0) + " to " + tooltipDescription);
     }
 
 	protected void OnEnable()
@@ -35,7 +40,9 @@ public abstract class InteractObject : MonoBehaviour
 
     protected virtual void Update()
     {
-        if (playerInRange == true && interactAction.WasPressedThisFrame()) OnInteract();
+        if (showTooltip) tooltip.gameObject.SetActive(playerInRange);
+        else if (tooltip != null) tooltip.gameObject.SetActive(false);
+        if (playerInRange && interactAction.WasPressedThisFrame()) OnInteract();
     }
 
     protected abstract void OnInteract();

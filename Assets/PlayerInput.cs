@@ -235,8 +235,8 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""20d05ebb-99f0-42c4-9a6c-dd6cdd75f557"",
-                    ""path"": ""<Keyboard>/c"",
+                    ""id"": ""51e5ffcb-d4e8-4725-ab10-5dad372fc1ec"",
+                    ""path"": ""<Keyboard>/z"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -246,8 +246,8 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""51e5ffcb-d4e8-4725-ab10-5dad372fc1ec"",
-                    ""path"": ""<Keyboard>/z"",
+                    ""id"": ""20d05ebb-99f0-42c4-9a6c-dd6cdd75f557"",
+                    ""path"": ""<Keyboard>/c"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

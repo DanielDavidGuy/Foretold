@@ -41,6 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Tooltips
+    uniqueID: 59226813
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []

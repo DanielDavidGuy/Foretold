@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -45,7 +46,7 @@ public class SwordHitbox : MonoBehaviour
 	{
 		float facingDirection = moveAction.ReadValue<float>();
 		if (facingDirection != 0) transform.localPosition = initialLocalOffset * facingDirection;
-		if (attackAction.WasPressedThisFrame() && canAttack) { StartCoroutine(Attack()); }
+		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); }
 	}
 
 	protected IEnumerator Attack()
@@ -61,5 +62,9 @@ public class SwordHitbox : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collision)
     {
 		KnockbackHelper.tryToHurt<Enemy>(collision.gameObject, gameObject.transform, knockbackAngle, knockbackForce);
+		if (collision.TryGetComponent<SwordInteractObject>(out SwordInteractObject target))
+		{
+			target.OnSwordHit(Math.Sign(target.transform.position.x - Player.instance.transform.position.x));
+		}
     }
 }

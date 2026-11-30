@@ -36,6 +36,7 @@ public class Player : MonoBehaviour, Hurtable
 	public Gem equippedGem;
 	public bool hasAirDash, canAirDash;
 	protected float horizontalMovement;
+	public bool hasSword;
 
 	Animator Player_animator;
 
