@@ -35,6 +35,7 @@ public class Player : MonoBehaviour, Hurtable
 	private float initialGravity;
 	public Gem equippedGem;
 	public bool hasAirDash, canAirDash;
+	protected float horizontalMovement;
 
 	Animator Player_animator;
 
@@ -69,7 +70,7 @@ public class Player : MonoBehaviour, Hurtable
 		if (paralyzed) return;
 
 
-		float horizontalMovement = moveAction.ReadValue<float>();
+		horizontalMovement = moveAction.ReadValue<float>();
 		int facingDirection = (int) horizontalMovement;
 
 		if (horizontalMovement != 0 && rb.linearVelocity.x * horizontalMovement < maxSpeed) {
@@ -117,8 +118,6 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
 		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
-		//copied this from calculate movement to be able to play the animation
-		float horizontalMovement = moveAction.ReadValue<float>();
 
 		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
 		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
