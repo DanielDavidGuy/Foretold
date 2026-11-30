@@ -21,6 +21,9 @@ public class Player : MonoBehaviour, Hurtable
 	[SerializeField] private Transform groundCheck;
 	[SerializeField] private float groundCheckRadius = 0.2f;
 	[SerializeField] private LayerMask groundLayer;
+
+	[SerializeField] private Transform playerVisuals;
+
 	public bool isGrounded;
 	public bool canTakeDamage {get; set;}
 	public bool paralyzed {get; set;}
@@ -32,6 +35,10 @@ public class Player : MonoBehaviour, Hurtable
 	private float initialGravity;
 	public Gem equippedGem;
 	public bool hasAirDash, canAirDash;
+	protected float horizontalMovement;
+
+	Animator Player_animator;
+
 
 	void Awake()
 	{
@@ -45,6 +52,7 @@ public class Player : MonoBehaviour, Hurtable
 		rb = GetComponent<Rigidbody2D>();
 		initialGravity = rb.gravityScale;
 		if (instance == null) instance = this;
+		Player_animator = GetComponentInChildren<Animator>();
 	}
 
 	void OnEnable()
@@ -61,7 +69,8 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		if (paralyzed) return;
 
-		float horizontalMovement = moveAction.ReadValue<float>();
+
+		horizontalMovement = moveAction.ReadValue<float>();
 		int facingDirection = (int) horizontalMovement;
 
 		if (horizontalMovement != 0 && rb.linearVelocity.x * horizontalMovement < maxSpeed) {
@@ -86,6 +95,7 @@ public class Player : MonoBehaviour, Hurtable
 	private void Jump()
 	{
 		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+		Player_animator.SetTrigger("Jump");
 		jumpRequested = false;
 	}
 
@@ -97,7 +107,10 @@ public class Player : MonoBehaviour, Hurtable
 
 	private void CheckGrounded()
 	{
-		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer))
+        {
+			isGrounded = true;
+		}
 		else StartCoroutine(CoyoteTime());
 	}
 
@@ -105,6 +118,18 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
 		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
+
+		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
+		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
+
+		//if not paralyzed and player is moving...
+		if (!paralyzed && horizontalMovement != 0)
+		{
+			//scale the player sprite(s) by horizontal movement (- or +)
+			Vector3 scale = playerVisuals.localScale;
+			scale.x = Mathf.Abs(scale.x) * Mathf.Sign(horizontalMovement);
+			playerVisuals.localScale = scale;
+		}
 	}
 
 	public void FixedUpdate()
@@ -112,6 +137,9 @@ public class Player : MonoBehaviour, Hurtable
 		CheckGrounded();
 		CalculateMovement();
 		foreach (Vector2 vector in additionalMovementVectors) rb.linearVelocity += vector;
+
+		//sets the bool that returns the animation to walking/idle
+		Player_animator.SetBool("IsGrounded", isGrounded);
 	}
 
 	private IEnumerator DashCoroutine()
