@@ -155,7 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   tooltip: {fileID: 319686980101665095}
   showTooltip: 1
-  tooltipDescription: Save
+  tooltipDescription: Light Fire
   particlePrefab: {fileID: 5116999530956408124, guid: 29b08e0baa6594a518b08eb2262ad5c2, type: 3}
   particleColor: {r: 1, g: 0.41568628, b: 0, a: 0.78431374}
 --- !u!1 &3768996236339677703
