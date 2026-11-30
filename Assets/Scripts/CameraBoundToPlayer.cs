@@ -25,8 +25,7 @@ public class CameraBoundToPlayer : MonoBehaviour
 	void Update()
 	{
 		if ((!playerWasGrounded && player.isGrounded) || focus.transform.position.y < targetY) {
-			targetY = focus.transform.position.y;
-			cameraIsSet = false;
+			manualUpdate();
 		}
 		playerWasGrounded = player.isGrounded;
 	}
@@ -44,5 +43,6 @@ public class CameraBoundToPlayer : MonoBehaviour
 	public void manualUpdate()
 	{
 		cameraIsSet = false;
+		targetY = focus.transform.position.y;
 	}
 }
