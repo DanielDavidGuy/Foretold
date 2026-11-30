@@ -38,7 +38,7 @@ public class SwordHitbox : MonoBehaviour
 		input.Player.Disable();
 	}
 
-	void Toggle(bool on)
+	public void Toggle(bool on)
 	{
 		collider.enabled = on;
 		spriteRenderer.enabled = on;
@@ -48,17 +48,6 @@ public class SwordHitbox : MonoBehaviour
 	{
 		float facingDirection = moveAction.ReadValue<float>();
 		if (facingDirection != 0) transform.localPosition = new Vector3(initialLocalOffset.x * facingDirection, initialLocalOffset.y, 0);
-		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); }
-	}
-
-	protected IEnumerator Attack()
-	{
-		canAttack = false;
-		Toggle(true);
-		yield return new WaitForSeconds(attackDuration);
-		Toggle(false);
-		yield return new WaitForSeconds(attackCooldown - attackDuration);
-		canAttack = true;
 	}
 
     void OnTriggerEnter2D(Collider2D collision)

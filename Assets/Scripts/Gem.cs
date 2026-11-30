@@ -4,10 +4,16 @@ using UnityEngine.InputSystem;
 
 public abstract class Gem : InteractObject
 {
+    [SerializeField] protected ParticleSystem particlePrefab;
+    [SerializeField] protected Color particleColor;
+    
     //calls player script of collecting gem
     void CollectGem()
     {
         Player.instance.equipGem(this);
+        ParticleSystem particles = Instantiate(particlePrefab, transform.position, Quaternion.identity);
+        var main = particles.main;
+        main.startColor = particleColor;
         gameObject.SetActive(false);
     }
 
