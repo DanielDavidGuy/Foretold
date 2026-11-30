@@ -212,3 +212,5 @@ public class Player : MonoBehaviour, Hurtable
 		canTakeDamage = true;
 	}
 }
+
+//Player_animator.SetTrigger("Attack");
