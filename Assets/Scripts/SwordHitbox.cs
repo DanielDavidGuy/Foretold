@@ -4,8 +4,6 @@ using UnityEngine.InputSystem;
 
 public class SwordHitbox : MonoBehaviour
 {
-	[SerializeField] private float attackDuration, attackCooldown, knockbackForce;
-	[SerializeField] private Vector2 knockbackAngle;
 	private Vector2 initialLocalOffset;
 	private Vector2 localOffset;
 	private PlayerInput input;
@@ -52,14 +50,18 @@ public class SwordHitbox : MonoBehaviour
 	{
 		canAttack = false;
 		Toggle(true);
-		yield return new WaitForSeconds(attackDuration);
+		yield return new WaitForSeconds(0.5f);
 		Toggle(false);
-		yield return new WaitForSeconds(attackCooldown - attackDuration);
+		yield return new WaitForSeconds(0.25f);
 		canAttack = true;
 	}
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-		KnockbackHelper.tryToHurt<Enemy>(collision.gameObject, gameObject.transform, knockbackAngle, knockbackForce);
+        Vector2 direction = (collision.transform.position - transform.position).normalized;
+		direction.y += 1.5f;
+		direction.Normalize();
+        Enemy enemy = collision.gameObject.GetComponent<Enemy>();
+		if (enemy != null) enemy.Hurt(0, direction, 10f);
     }
 }
