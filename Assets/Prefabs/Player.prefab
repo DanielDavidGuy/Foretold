@@ -518,7 +518,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d7c7da921ef47fca099510b18ba0d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowPlayerFacing
-  attackDuration: 0.4
+  attackDuration: 0.2
   attackCooldown: 0.5
   knockbackForce: 10
   knockbackAngle: {x: 1, y: 1}

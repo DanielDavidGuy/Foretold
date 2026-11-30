@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 
 public class SwordHitbox : MonoBehaviour
 {
-	[SerializeField] private float attackDuration, attackCooldown, knockbackForce;
+	public static SwordHitbox instance;
+	[SerializeField] public float attackDuration, attackCooldown, knockbackForce;
 	[SerializeField] private Vector2 knockbackAngle;
 	private Vector2 initialLocalOffset;
 	private Vector2 localOffset;
@@ -24,6 +25,7 @@ public class SwordHitbox : MonoBehaviour
 		spriteRenderer = GetComponent<SpriteRenderer>();
 		Toggle(false);
 		canAttack = true;
+		if (instance == null) instance = this;
 	}
 
 	void OnEnable()
@@ -45,7 +47,7 @@ public class SwordHitbox : MonoBehaviour
 	void Update()
 	{
 		float facingDirection = moveAction.ReadValue<float>();
-		if (facingDirection != 0) transform.localPosition = initialLocalOffset * facingDirection;
+		if (facingDirection != 0) transform.localPosition = new Vector3(initialLocalOffset.x * facingDirection, initialLocalOffset.y, 0);
 		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); }
 	}
 

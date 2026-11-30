@@ -83,11 +83,11 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.5462119, g: 0, b: 0.7264151, a: 1}
+  m_Sprite: {fileID: -1362058913294850930, guid: 8156445e3022f43888838bf13fcd7d8a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
+  m_DrawMode: 1
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
   particlePrefab: {fileID: 5618271806480111948, guid: 7845c88a471d140648e9c18491dc639d, type: 3}
-  particleColor: {r: 0.54509807, g: 0, b: 0.7254902, a: 1}
+  particleColor: {r: 0.7372549, g: 0.5921569, b: 0.3529412, a: 1}
 --- !u!61 &7005940524301539714
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -146,10 +146,10 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.71, y: 1.67}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
