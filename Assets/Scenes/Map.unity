@@ -29178,31 +29178,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2947418154383384894, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.029024031
+      value: 0.029023852
       objectReference: {fileID: 0}
     - target: {fileID: 3716018073368012800, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9532412
+      value: 0.95324135
       objectReference: {fileID: 0}
     - target: {fileID: 3716018073368012800, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.30221066
+      value: 0.30221027
       objectReference: {fileID: 0}
     - target: {fileID: 3787665042551290932, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.99658275
+      value: 0.9965827
       objectReference: {fileID: 0}
     - target: {fileID: 3787665042551290932, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.08260124
+      value: -0.08260099
       objectReference: {fileID: 0}
     - target: {fileID: 4048238918449249908, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.89471734
+      value: 0.8947171
       objectReference: {fileID: 0}
     - target: {fileID: 4048238918449249908, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.44663286
+      value: 0.44663322
       objectReference: {fileID: 0}
     - target: {fileID: 5745695136737390269, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29214,15 +29214,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5832593876321228117, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9462263
+      value: 0.94622636
       objectReference: {fileID: 0}
     - target: {fileID: 5832593876321228117, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.3235055
+      value: -0.32350534
       objectReference: {fileID: 0}
     - target: {fileID: 5904290937299249172, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -3.34
       objectReference: {fileID: 0}
     - target: {fileID: 5904290937299249172, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -29262,19 +29262,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7055600377343012198, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9600018
+      value: 0.9600019
       objectReference: {fileID: 0}
     - target: {fileID: 7055600377343012198, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.2799939
+      value: -0.27999374
       objectReference: {fileID: 0}
     - target: {fileID: 7599568445101099309, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.95631784
+      value: 0.95631814
       objectReference: {fileID: 0}
     - target: {fileID: 7599568445101099309, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.29232904
+      value: 0.29232815
       objectReference: {fileID: 0}
     - target: {fileID: 7961253498644412705, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29294,11 +29294,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8638300489403440395, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.014195495
+      value: 0.014195981
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: hasSword
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: respawnTime
