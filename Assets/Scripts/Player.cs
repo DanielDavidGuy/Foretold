@@ -17,7 +17,7 @@ public class Player : MonoBehaviour, Hurtable
 	[SerializeField] private float paralysisTime;
 	[SerializeField] public float invincibilityTime, respawnTime;
 	[SerializeField] private ParticleSystem deathParticlePrefab;
-    [SerializeField] protected Color particleColor;
+	[SerializeField] protected Color particleColor;
 	[Header("Air Dash")]
 	[SerializeField] public float dashForce;
 	[SerializeField] public float dashDuration, dashCooldown;
@@ -41,6 +41,8 @@ public class Player : MonoBehaviour, Hurtable
 	public bool hasAirDash, canAirDash;
 	protected float horizontalMovement;
 	public bool hasSword;
+	private SwordHitbox swordHitbox;
+	protected bool canAttack;
 
 	Animator Player_animator;
 
@@ -53,11 +55,13 @@ public class Player : MonoBehaviour, Hurtable
 		attackAction = input.Player.Attack;
 		canTakeDamage = true;
 		canAirDash = true;
+		canAttack = true;
 		health = startingHealth;
 		rb = GetComponent<Rigidbody2D>();
 		initialGravity = rb.gravityScale;
 		if (instance == null) instance = this;
 		Player_animator = GetComponentInChildren<Animator>();
+		swordHitbox = GetComponentInChildren<SwordHitbox>();
 	}
 
 	void OnEnable()
@@ -113,7 +117,7 @@ public class Player : MonoBehaviour, Hurtable
 	private void CheckGrounded()
 	{
 		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer))
-        {
+		{
 			isGrounded = true;
 		}
 		else StartCoroutine(CoyoteTime());
@@ -123,6 +127,7 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
 		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
+		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); }
 
 		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
 		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
@@ -162,8 +167,8 @@ public class Player : MonoBehaviour, Hurtable
 	private void IgnoreEnemyCollisions(bool ignore)
 	{
 		int layer1 = LayerMask.NameToLayer("Player");
-        int layer2 = LayerMask.NameToLayer("Enemies");
-        Physics2D.IgnoreLayerCollision(layer1, layer2, ignore);
+		int layer2 = LayerMask.NameToLayer("Enemies");
+		Physics2D.IgnoreLayerCollision(layer1, layer2, ignore);
 	}
 
 	IEnumerator CoyoteTime()
@@ -187,9 +192,9 @@ public class Player : MonoBehaviour, Hurtable
 
 	public void Die()
 	{
-        ParticleSystem particles = Instantiate(deathParticlePrefab, transform.position, Quaternion.identity);
-        var main = particles.main;
-        main.startColor = particleColor;
+		ParticleSystem particles = Instantiate(deathParticlePrefab, transform.position, Quaternion.identity);
+		var main = particles.main;
+		main.startColor = particleColor;
 		lastCheckpoint.RespawnPlayer(respawnTime);
 	}
 
@@ -210,6 +215,17 @@ public class Player : MonoBehaviour, Hurtable
 		health = startingHealth;
 		paralyzed = false;
 		canTakeDamage = true;
+	}
+
+	protected IEnumerator Attack()
+	{
+		canAttack = false;
+		swordHitbox.Toggle(true);
+		Player_animator.SetTrigger("Attack");
+		yield return new WaitForSeconds(swordHitbox.attackDuration);
+		swordHitbox.Toggle(false);
+		yield return new WaitForSeconds(swordHitbox.attackCooldown - swordHitbox.attackDuration);
+		canAttack = true;
 	}
 }
 
