@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using TMPro;
 
 public class Enemy : MonoBehaviour, Hurtable
 {
@@ -21,11 +22,14 @@ public class Enemy : MonoBehaviour, Hurtable
 	public Rigidbody2D rb {get; set;}
 	protected bool isGrounded;
 
+	public GameManager gm;
+
 	void Awake()
 	{
 		rb = GetComponent<Rigidbody2D>();
 		canTakeDamage = true;
 		health = startingHealth;
+		gm = FindAnyObjectByType<GameManager>();
 	}
 
 	public void RunCoroutineAfterDamage()
@@ -68,7 +72,8 @@ public class Enemy : MonoBehaviour, Hurtable
 	
 	public void Die()
 	{
-		Destroy(gameObject);
+		gm.UpdateEnemiesKilled(1);
+        Destroy(gameObject);	
 	}
 
 	protected void CheckGrounded()
