@@ -27,6 +27,8 @@ public class Player : MonoBehaviour, Hurtable
 	[SerializeField] private LayerMask groundLayer;
 
 	[SerializeField] private Transform playerVisuals;
+	[SerializeField] private float crouchTime = 0.15f;
+	private bool isCrouching;
 
 	public bool isGrounded;
 	public bool canTakeDamage {get; set;}
@@ -104,8 +106,9 @@ public class Player : MonoBehaviour, Hurtable
 	private void Jump()
 	{
 		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-		Player_animator.SetTrigger("Jump");
 		jumpRequested = false;
+		isCrouching = false;
+		Player_animator.SetBool("IsCrouching", isCrouching);
 	}
 
 	private void AdjustGravity()
@@ -125,12 +128,19 @@ public class Player : MonoBehaviour, Hurtable
 
 	public void Update()
 	{
-		if (jumpAction.WasPressedThisFrame() && isGrounded) jumpRequested = true;
+		//changing the jump to wait for my crouch animation to finish
+		if (jumpAction.WasPressedThisFrame() && isGrounded && !isCrouching && !paralyzed && rb.linearVelocity.y <= 0.1f)
+        {
+			StartCoroutine(CrouchThenJump());
+		}
+			
 		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
 		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); }
 
 		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
 		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
+		//animation upjump and downjump will switch with the positive and negative vertical velocity
+		Player_animator.SetFloat("VerticalVelocity", rb.linearVelocity.y);
 
 		//if not paralyzed and player is moving...
 		if (!paralyzed && horizontalMovement != 0)
@@ -164,6 +174,14 @@ public class Player : MonoBehaviour, Hurtable
 		canAirDash = true;
 	}
 
+	private IEnumerator CrouchThenJump()
+	{
+		isCrouching = true;
+		Player_animator.SetBool("IsCrouching", isCrouching);
+		yield return new WaitForSeconds(crouchTime);
+		if (!paralyzed && isGrounded) jumpRequested = true;
+		isCrouching = false;
+	}
 	private void IgnoreEnemyCollisions(bool ignore)
 	{
 		int layer1 = LayerMask.NameToLayer("Player");
@@ -228,5 +246,3 @@ public class Player : MonoBehaviour, Hurtable
 		canAttack = true;
 	}
 }
-
-//Player_animator.SetTrigger("Attack");
