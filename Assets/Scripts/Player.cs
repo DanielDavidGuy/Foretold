@@ -48,6 +48,9 @@ public class Player : MonoBehaviour, Hurtable
 
 	Animator Player_animator;
 
+	//uses a list as there are multiple audio sounds being used for the player
+	public AudioSource[] audioSources;
+
 
 	void Awake()
 	{
@@ -64,6 +67,7 @@ public class Player : MonoBehaviour, Hurtable
 		if (instance == null) instance = this;
 		Player_animator = GetComponentInChildren<Animator>();
 		swordHitbox = GetComponentInChildren<SwordHitbox>();
+		audioSources = GetComponents<AudioSource>();
 	}
 
 	void OnEnable()
@@ -109,6 +113,7 @@ public class Player : MonoBehaviour, Hurtable
 		jumpRequested = false;
 		isCrouching = false;
 		Player_animator.SetBool("IsCrouching", isCrouching);
+		audioSources[0].Play();
 	}
 
 	private void AdjustGravity()
@@ -135,7 +140,8 @@ public class Player : MonoBehaviour, Hurtable
 		}
 			
 		if (attackAction.WasPressedThisFrame() && hasAirDash && canAirDash && !isGrounded) airDashRequested = true;
-		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); }
+		//plays the attack audio when attack button is pressed
+		if (attackAction.WasPressedThisFrame() && canAttack && Player.instance.hasSword) { StartCoroutine(Attack()); audioSources[1].Play(); }
 
 		//animation "walk" will play when player movement is above zero, see Foretold_MC > animator
 		Player_animator.SetFloat("Speed", Mathf.Abs(horizontalMovement));
@@ -197,7 +203,9 @@ public class Player : MonoBehaviour, Hurtable
 
 	public void RunCoroutineAfterDamage()
 	{
-		StartCoroutine(ResetAfterDamage());
+		//plays audio when player is damaged
+        audioSources[2].Play();
+        StartCoroutine(ResetAfterDamage());
 	}
 
 	IEnumerator ResetAfterDamage()
