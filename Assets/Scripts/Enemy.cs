@@ -34,12 +34,12 @@ public class Enemy : MonoBehaviour, Hurtable
 
 	public void RunCoroutineAfterDamage()
 	{
-		StartCoroutine(ResetAfterDamage());
+        StartCoroutine(ResetAfterDamage());
 	}
 
 	IEnumerator ResetAfterDamage()
 	{
-		yield return new WaitForSeconds(paralysisTime);
+        yield return new WaitForSeconds(paralysisTime);
 		paralyzed = false;
 		yield return new WaitForSeconds(invincibilityTime - paralysisTime);
 		canTakeDamage = true;
@@ -72,7 +72,7 @@ public class Enemy : MonoBehaviour, Hurtable
 	
 	public void Die()
 	{
-		gm.UpdateEnemiesKilled(1);
+        gm.UpdateEnemiesKilled(1);
         Destroy(gameObject);	
 	}
 
