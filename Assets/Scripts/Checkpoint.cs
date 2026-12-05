@@ -14,6 +14,7 @@ public class Checkpoint : InteractObject
 
     protected override void OnInteract()
     {
+        base.OnInteract();
         ParticleSystem particles = Instantiate(particlePrefab, transform.position, Quaternion.identity);
         var main = particles.main;
         main.startColor = particleColor;

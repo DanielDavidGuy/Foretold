@@ -3,18 +3,11 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour 
 {
-    public TextMeshProUGUI enemiedKilledText;
-    public int enemiesKilled;
+    public static int score;
+    public TextMeshProUGUI scoreText;
 
-    void Start()
+    void LateUpdate()
     {
-        enemiedKilledText.text = "Enemies Killed: " + enemiesKilled;
-    }
-
-    public void UpdateEnemiesKilled(int enemies)
-    {
-        enemiesKilled += 1;
-
-        enemiedKilledText.text = "Enemies Killed: " + enemiesKilled;
+        scoreText.text = score.ToString("D8");
     }
 }

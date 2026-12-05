@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2963e5d3313ba408bb5ccfefc099e904, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  pointsOnDestroy: 100
   startingHealth: 2
   friction: 5
   maxSpeed: 5

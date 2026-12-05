@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e915b6eccfbb04e459cd49f8451db19d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Destructible
+  pointsOnDestroy: 10
   particlePrefab: {fileID: 5618271806480111948, guid: 7845c88a471d140648e9c18491dc639d, type: 3}
   particleColor: {r: 0.7372549, g: 0.5921569, b: 0.3529412, a: 1}
 --- !u!61 &7005940524301539714

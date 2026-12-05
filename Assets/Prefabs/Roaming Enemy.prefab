@@ -182,6 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aad5ec1fffeb42df90e235a000674ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Roamer
+  pointsOnDestroy: 100
   startingHealth: 2
   friction: 5
   maxSpeed: 5
@@ -194,7 +195,6 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
-  gm: {fileID: 0}
   speed: 2
   tilesToMove: 5
 --- !u!82 &2190011881680678123

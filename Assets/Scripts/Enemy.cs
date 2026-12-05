@@ -5,6 +5,7 @@ using TMPro;
 public class Enemy : MonoBehaviour, Hurtable
 {
 	public int health {get; set;}
+	[SerializeField] protected int pointsOnDestroy;
 	[SerializeField] private int startingHealth;
 	[Header("Physics")]
 	[SerializeField] private float friction;
@@ -22,14 +23,11 @@ public class Enemy : MonoBehaviour, Hurtable
 	public Rigidbody2D rb {get; set;}
 	protected bool isGrounded;
 
-	public GameManager gm;
-
 	void Awake()
 	{
 		rb = GetComponent<Rigidbody2D>();
 		canTakeDamage = true;
 		health = startingHealth;
-		gm = FindAnyObjectByType<GameManager>();
 	}
 
 	public void RunCoroutineAfterDamage()
@@ -72,7 +70,7 @@ public class Enemy : MonoBehaviour, Hurtable
 	
 	public void Die()
 	{
-        gm.UpdateEnemiesKilled(1);
+        GameManager.score += pointsOnDestroy;
         Destroy(gameObject);	
 	}
 

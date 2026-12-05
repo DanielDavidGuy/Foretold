@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e893617ae3564d028b79f358e470f9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
+  pointsOnInteract: 1000
   tooltip: {fileID: 319686980101665095}
   showTooltip: 1
   tooltipDescription: Light Fire

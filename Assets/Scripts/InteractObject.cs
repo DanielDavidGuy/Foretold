@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public abstract class InteractObject : MonoBehaviour
 {
+	[SerializeField] protected int pointsOnInteract;
+    protected bool hasGrantedPoints;
     [SerializeField] protected TMP_Text tooltip;
     [SerializeField] protected bool showTooltip;
     [SerializeField] protected string tooltipDescription;
@@ -45,5 +47,11 @@ public abstract class InteractObject : MonoBehaviour
         if (playerInRange && interactAction.WasPressedThisFrame()) OnInteract();
     }
 
-    protected abstract void OnInteract();
+    protected virtual void OnInteract()
+    {
+        if (!hasGrantedPoints) {
+            GameManager.score += pointsOnInteract;
+            hasGrantedPoints = true;
+        }
+    }
 }
