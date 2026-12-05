@@ -45,6 +45,7 @@ public class Player : MonoBehaviour, Hurtable
 	public bool hasSword;
 	private SwordHitbox swordHitbox;
 	protected bool canAttack;
+	protected Coroutine coyoteTimeCoroutine;
 
 	Animator Player_animator;
 
@@ -109,9 +110,12 @@ public class Player : MonoBehaviour, Hurtable
 
 	private void Jump()
 	{
+		rb.linearVelocityY = 0;
 		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
 		jumpRequested = false;
 		isCrouching = false;
+		isGrounded = false;
+		if (coyoteTimeCoroutine != null) StopCoroutine(coyoteTimeCoroutine);
 		Player_animator.SetBool("IsCrouching", isCrouching);
 		audioSources[0].Play();
 	}
@@ -124,11 +128,8 @@ public class Player : MonoBehaviour, Hurtable
 
 	private void CheckGrounded()
 	{
-		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer))
-		{
-			isGrounded = true;
-		}
-		else StartCoroutine(CoyoteTime());
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
+		else if (coyoteTimeCoroutine == null) coyoteTimeCoroutine = StartCoroutine(CoyoteTime());
 	}
 
 	public void Update()

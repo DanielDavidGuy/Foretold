@@ -827,12 +827,14 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   playerVisuals: {fileID: 123092139778696893}
+  crouchTime: 0.15
   isGrounded: 0
   additionalMovementVectors: []
   equippedGem: {fileID: 0}
   hasAirDash: 0
   canAirDash: 0
   hasSword: 0
+  audioSources: []
 --- !u!1 &8650593392918427878
 GameObject:
   m_ObjectHideFlags: 0

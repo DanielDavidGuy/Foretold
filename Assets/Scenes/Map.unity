@@ -29027,33 +29027,13 @@ PrefabInstance:
       value: 0.014195981
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      propertyPath: hasSword
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      propertyPath: respawnTime
-      value: 3
+      propertyPath: coyoteTime
+      value: 0.08
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: lastCheckpoint
       value: 
       objectReference: {fileID: 2041006481}
-    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      propertyPath: audioSources.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      propertyPath: 'audioSources.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1539194608}
-    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      propertyPath: 'audioSources.Array.data[1]'
-      value: 
-      objectReference: {fileID: 1539194609}
-    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      propertyPath: 'audioSources.Array.data[2]'
-      value: 
-      objectReference: {fileID: 1539194610}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8650593392918427878, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}

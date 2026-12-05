@@ -35,5 +35,7 @@ public abstract class Gem : InteractObject
         transform.Rotate(new Vector3(0,45,0) * Time.deltaTime);
     }
 
-    protected override void OnInteract() {CollectGem();}
+    protected override void OnInteract() {
+        CollectGem();
+    }
 }

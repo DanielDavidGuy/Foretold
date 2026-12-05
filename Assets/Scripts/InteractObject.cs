@@ -44,14 +44,15 @@ public abstract class InteractObject : MonoBehaviour
     {
         if (showTooltip) tooltip.gameObject.SetActive(playerInRange);
         else if (tooltip != null) tooltip.gameObject.SetActive(false);
-        if (playerInRange && interactAction.WasPressedThisFrame()) OnInteract();
-    }
 
-    protected virtual void OnInteract()
-    {
-        if (!hasGrantedPoints) {
-            GameManager.score += pointsOnInteract;
-            hasGrantedPoints = true;
+        if (playerInRange && interactAction.WasPressedThisFrame()) {
+            if (!hasGrantedPoints) {
+                GameManager.score += pointsOnInteract;
+                hasGrantedPoints = true;
+            }
+            OnInteract();
         }
     }
+
+    protected abstract void OnInteract();
 }
