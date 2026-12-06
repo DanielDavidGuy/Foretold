@@ -807,7 +807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   startingHealth: 3
   lastCheckpoint: {fileID: 0}
-  maxSpeed: 7.5
+  maxSpeed: 10
   acceleration: 30
   friction: 5
   jumpForce: 22

@@ -45,7 +45,7 @@ public class Player : MonoBehaviour, Hurtable
 	public bool hasSword;
 	private SwordHitbox swordHitbox;
 	protected bool canAttack;
-	protected Coroutine coyoteTimeCoroutine;
+	protected Coroutine coyoteTimeCoroutine, swordCoroutine;
 
 	Animator Player_animator;
 
@@ -222,6 +222,7 @@ public class Player : MonoBehaviour, Hurtable
 		ParticleSystem particles = Instantiate(deathParticlePrefab, transform.position, Quaternion.identity);
 		var main = particles.main;
 		main.startColor = particleColor;
+		StopCoroutine(swordCoroutine);
 		lastCheckpoint.RespawnPlayer(respawnTime);
 	}
 
@@ -242,6 +243,8 @@ public class Player : MonoBehaviour, Hurtable
 		health = startingHealth;
 		paralyzed = false;
 		canTakeDamage = true;
+		canAttack = true;
+		swordHitbox.Toggle(false);
 	}
 
 	protected IEnumerator Attack()
