@@ -23,6 +23,8 @@ public class Enemy : MonoBehaviour, Hurtable
 	public Rigidbody2D rb {get; set;}
 	protected bool isGrounded;
 
+	[SerializeField] AudioClip enemyDeathAudio;
+
 	void Awake()
 	{
 		rb = GetComponent<Rigidbody2D>();
@@ -70,6 +72,7 @@ public class Enemy : MonoBehaviour, Hurtable
 	
 	public void Die()
 	{
+		AudioSource.PlayClipAtPoint(enemyDeathAudio, transform.position);
         GameManager.score += pointsOnDestroy;
         Destroy(gameObject);	
 	}
