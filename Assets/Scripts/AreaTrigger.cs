@@ -2,20 +2,17 @@ using UnityEngine;
 
 public class AreaTrigger : MonoBehaviour
 {
-    [SerializeField] protected Color color;
-    void OnTriggerEnter2D(Collider2D collision)
+    [SerializeField] private Color tintColor = Color.blue;
+
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
-        {
-            ScreenTint.instance.SetTint(color);
-        }
+            ScreenTint.instance.EnterTrigger(this, tintColor);
     }
 
-    void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
-        {
-            ScreenTint.instance.ClearTint();
-        }
+            ScreenTint.instance.ExitTrigger(this);
     }
 }

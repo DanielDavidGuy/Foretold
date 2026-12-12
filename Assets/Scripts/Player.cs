@@ -48,7 +48,7 @@ public class Player : MonoBehaviour, Hurtable
 	protected Coroutine coyoteTimeCoroutine, swordCoroutine;
 
 	Animator Player_animator;
-	[SerializeField] GameObject swordSprite;
+	[SerializeField] public GameObject swordSprite;
 
 	//uses a list as there are multiple audio sounds being used for the player
 	public AudioSource[] audioSources;
@@ -253,6 +253,7 @@ public class Player : MonoBehaviour, Hurtable
 	{
 		health = startingHealth;
 		paralyzed = false;
+		isCrouching = false;
 		canTakeDamage = true;
 		canAttack = true;
 		canAirDash = true;
@@ -265,7 +266,6 @@ public class Player : MonoBehaviour, Hurtable
 		canAttack = false;
 		swordHitbox.Toggle(true);
 		Player_animator.SetTrigger("Attack");
-		swordSprite.SetActive(true);
 		yield return new WaitForSeconds(swordHitbox.attackDuration);
 		swordHitbox.Toggle(false);
 		yield return new WaitForSeconds(swordHitbox.attackCooldown - swordHitbox.attackDuration);

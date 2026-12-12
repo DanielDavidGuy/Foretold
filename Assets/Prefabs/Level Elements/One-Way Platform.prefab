@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4424564810742121342}
   - component: {fileID: 7468694236601425725}
   - component: {fileID: -4021734337073125668}
-  - component: {fileID: -5844669654994368377}
   m_Layer: 3
   m_Name: One-Way Platform
   m_TagString: Untagged
@@ -161,20 +160,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &-5844669654994368377
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1471100175545188309}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2a5549627de1421ebb0554e3550e9a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Tintable
-  spriteRenderer: {fileID: 0}
-  originalColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &4814454607569875066
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,6 +14,7 @@ public class SwordPedastal : InteractObject
     {
         if (!hasSword) return;
         Player.instance.hasSword = true;
+        Player.instance.swordSprite.SetActive(true);
         hasSword = false;
         showTooltip = false;
         spriteRenderer.gameObject.SetActive(false);
