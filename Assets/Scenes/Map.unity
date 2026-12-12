@@ -150551,6 +150551,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1857533042600607177, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: attackDuration
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3716018073368012800, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.9532412
@@ -150618,6 +150622,10 @@ PrefabInstance:
     - target: {fileID: 8327610722305210604, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: hasSword
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: swordSprite
@@ -154195,7 +154203,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: -2
-      type: {class: , ns: , asm: }
+      type: {class: '', ns: '', asm: ''}
     - rid: 4369012385898823686
       type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
@@ -155551,19 +155559,19 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
+      propertyPath: dialogue.Array.data[0]
       value: Seek them carefully upon your quest,
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[1]'
+      propertyPath: dialogue.Array.data[1]
       value: Only then will you be blest.
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[2]'
+      propertyPath: dialogue.Array.data[2]
       value: 'Powers three open the hidden ways, '
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[3]'
+      propertyPath: dialogue.Array.data[3]
       value: Set them where the world runs gray.
       objectReference: {fileID: 0}
     - target: {fileID: 4854545609571439930, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
@@ -162728,7 +162736,7 @@ PrefabInstance:
       value: Sign
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
+      propertyPath: dialogue.Array.data[0]
       value: Daniel was here
       objectReference: {fileID: 0}
     - target: {fileID: 4734477519267375857, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
@@ -166778,35 +166786,35 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
+      propertyPath: dialogue.Array.data[0]
       value: Mwahaha...hello again, Hero.
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[1]'
+      propertyPath: dialogue.Array.data[1]
       value: "You\u2019ve made a grave miscalculation. "
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[2]'
+      propertyPath: dialogue.Array.data[2]
       value: While you thought you were collecting stupid little rocks...
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[3]'
+      propertyPath: dialogue.Array.data[3]
       value: "you were actually stealing the life force from each biome you\u2019ve crossed through!"
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[4]'
+      propertyPath: dialogue.Array.data[4]
       value: Allowing me the access to the Well of Life, protected by the lifeforce of the world...
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[5]'
-      value: ...which you so helpfully dismantled for me!
+      propertyPath: dialogue.Array.data[5]
+      value: '...which you so helpfully dismantled for me!'
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[6]'
+      propertyPath: dialogue.Array.data[6]
       value: So much for saving the world...
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[7]'
+      propertyPath: dialogue.Array.data[7]
       value: Mwahaha....I guess that last line of the prophecy did matter after all...
       objectReference: {fileID: 0}
     - target: {fileID: 4854545609571439930, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
@@ -176478,23 +176486,23 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
+      propertyPath: dialogue.Array.data[0]
       value: "The Well of Life! Or so it\u2019s told,"
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[1]'
+      propertyPath: dialogue.Array.data[1]
       value: Nothing else could be so cold.
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[2]'
+      propertyPath: dialogue.Array.data[2]
       value: Somewhere in the start of the new reign,
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[3]'
+      propertyPath: dialogue.Array.data[3]
       value: You alone are humanity's--
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[4]'
+      propertyPath: dialogue.Array.data[4]
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4854545609571439930, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
@@ -193629,47 +193637,47 @@ PrefabInstance:
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
+      propertyPath: dialogue.Array.data[0]
       value: "Greetings, Hero. I\u2019ve been expecting you! "
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[1]'
+      propertyPath: dialogue.Array.data[1]
       value: So, you are the Hero in this Prophecy of old...
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[2]'
+      propertyPath: dialogue.Array.data[2]
       value: "You\u2019re the one to find the Well of Life and use it to save the world."
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[3]'
+      propertyPath: dialogue.Array.data[3]
       value: "You\u2019re humanity\u2019s weathervane!"
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[4]'
+      propertyPath: dialogue.Array.data[4]
       value: Er...no one really knows what that last line is supposed to say.
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[5]'
+      propertyPath: dialogue.Array.data[5]
       value: "But \u201Cweathervane\u201D kind of implies something nice, and it follows the rhyme scheme, see?"
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[6]'
+      propertyPath: dialogue.Array.data[6]
       value: I see you have the sword, which has been cursed--I mean blessed!
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[7]'
+      propertyPath: dialogue.Array.data[7]
       value: '...to only be wielded by the chosen one...that''s you! '
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[8]'
+      propertyPath: dialogue.Array.data[8]
       value: As you know, along your journey you will find gemstones
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[9]'
-      value: ...which, being wielded with the sword, will give you awesome powers.
+      propertyPath: dialogue.Array.data[9]
+      value: '...which, being wielded with the sword, will give you awesome powers.'
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[10]'
+      propertyPath: dialogue.Array.data[10]
       value: Use them to continue your quest to save the world. Good luck!
       objectReference: {fileID: 0}
     - target: {fileID: 4854545609571439930, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
@@ -195424,19 +195432,19 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
+      propertyPath: dialogue.Array.data[0]
       value: When crackling lightning is stolen into stone
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[1]'
+      propertyPath: dialogue.Array.data[1]
       value: "When blue glass encases all that\u2019s known"
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[2]'
+      propertyPath: dialogue.Array.data[2]
       value: When red fire glows like an ember,
       objectReference: {fileID: 0}
     - target: {fileID: 4419709915295381598, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
-      propertyPath: 'dialogue.Array.data[3]'
+      propertyPath: dialogue.Array.data[3]
       value: "There behold, it\u2019s time to remember."
       objectReference: {fileID: 0}
     - target: {fileID: 4854545609571439930, guid: a32c2940f4bd64445819bc0eb43a8b23, type: 3}
