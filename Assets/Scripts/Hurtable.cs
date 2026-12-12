@@ -20,8 +20,10 @@ public interface Hurtable
 		rb.AddForce(knockbackDirection * knockbackForce, ForceMode2D.Impulse);
 		health--;
 		if (health <= 0) Die();
-		OnTakeDamage(damage, knockbackDirection, knockbackForce);
-		RunCoroutineAfterDamage();
+		else {
+			OnTakeDamage(damage, knockbackDirection, knockbackForce);
+			RunCoroutineAfterDamage();
+		}
 	}
 
 	void OnTakeDamage(int damage, Vector2 knockbackDirection, float knockbackForce);

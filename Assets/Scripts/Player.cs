@@ -115,7 +115,10 @@ public class Player : MonoBehaviour, Hurtable
 		jumpRequested = false;
 		isCrouching = false;
 		isGrounded = false;
-		if (coyoteTimeCoroutine != null) StopCoroutine(coyoteTimeCoroutine);
+		if (coyoteTimeCoroutine != null) {
+			StopCoroutine(coyoteTimeCoroutine);
+			coyoteTimeCoroutine = null;
+		}
 		Player_animator.SetBool("IsCrouching", isCrouching);
 		audioSources[0].Play();
 	}
@@ -128,8 +131,11 @@ public class Player : MonoBehaviour, Hurtable
 
 	private void CheckGrounded()
 	{
-		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = true;
-		else if (coyoteTimeCoroutine == null) coyoteTimeCoroutine = StartCoroutine(CoyoteTime());
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) {
+			isGrounded = true;
+		} else if (coyoteTimeCoroutine == null) {
+			coyoteTimeCoroutine = StartCoroutine(CoyoteTime());
+		}
 	}
 
 	public void Update()
@@ -199,7 +205,8 @@ public class Player : MonoBehaviour, Hurtable
 	IEnumerator CoyoteTime()
 	{
 		yield return new WaitForSeconds(coyoteTime);
-		if (!Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer)) isGrounded = false;
+		if (Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer) == null) isGrounded = false;
+		coyoteTimeCoroutine = null;
 	}
 
 	public void RunCoroutineAfterDamage()
@@ -222,7 +229,7 @@ public class Player : MonoBehaviour, Hurtable
 		ParticleSystem particles = Instantiate(deathParticlePrefab, transform.position, Quaternion.identity);
 		var main = particles.main;
 		main.startColor = particleColor;
-		StopCoroutine(swordCoroutine);
+		if (swordCoroutine != null) StopCoroutine(swordCoroutine);
 		lastCheckpoint.RespawnPlayer(respawnTime);
 	}
 
