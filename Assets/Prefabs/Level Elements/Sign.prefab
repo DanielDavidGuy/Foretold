@@ -157,12 +157,12 @@ MonoBehaviour:
   tooltip: {fileID: 6261589905522013927}
   showTooltip: 1
   tooltipDescription: Read
+  speaker: Prophecy
   dialogue:
   - There is a legend of this world, foretold for millenia.
   textSpeed: 0.04
-  dialogueBox: {fileID: 0}
-  dialogueText: {fileID: 0}
-  textAudio: {fileID: 8300000, guid: 428995646dba39e489c70f3b9cb96ab8, type: 3}
+  oneTime: 0
+  triggersEndSequence: 0
 --- !u!1 &4023484090734128095
 GameObject:
   m_ObjectHideFlags: 0
