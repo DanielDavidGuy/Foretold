@@ -150547,6 +150547,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.27248076
       objectReference: {fileID: 0}
+    - target: {fileID: 1857533042600607177, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: attackDuration
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2947418154383384894, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.9995788
@@ -150673,7 +150677,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: hasSword
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: maxSpeed
