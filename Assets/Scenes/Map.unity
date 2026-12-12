@@ -150673,7 +150673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: hasSword
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: maxSpeed
@@ -150685,7 +150685,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: hasAirDash
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: lastCheckpoint
