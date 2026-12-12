@@ -195,6 +195,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+  enemyDeathAudio: {fileID: 8300000, guid: 566d2ea6240b489479a6e9fd608c2621, type: 3}
   speed: 2
   tilesToMove: 5
 --- !u!82 &2190011881680678123
@@ -210,7 +211,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 566d2ea6240b489479a6e9fd608c2621, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.048
+  m_Volume: 0.565
   m_Pitch: 1
   Loop: 0
   Mute: 0

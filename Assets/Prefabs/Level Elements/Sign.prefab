@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 207becde78f154f4e82aa00b41620dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sign
+  pointsOnInteract: 0
   tooltip: {fileID: 6261589905522013927}
   showTooltip: 1
   tooltipDescription: Read
@@ -161,6 +162,7 @@ MonoBehaviour:
   textSpeed: 0.04
   dialogueBox: {fileID: 0}
   dialogueText: {fileID: 0}
+  textAudio: {fileID: 8300000, guid: 428995646dba39e489c70f3b9cb96ab8, type: 3}
 --- !u!1 &4023484090734128095
 GameObject:
   m_ObjectHideFlags: 0
