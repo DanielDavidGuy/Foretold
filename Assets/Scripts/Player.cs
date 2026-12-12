@@ -96,7 +96,7 @@ public class Player : MonoBehaviour, Hurtable
 			rb.AddForce(Vector2.right * -rb.linearVelocity.x * friction);
 		}
 
-		if (jumpRequested) Jump();
+		if (jumpRequested) Jump(jumpForce);
 		if (airDashRequested) AirDash(horizontalMovement);
 		AdjustGravity();
 	}
@@ -108,10 +108,10 @@ public class Player : MonoBehaviour, Hurtable
 		StartCoroutine(DashCoroutine());
 	}
 
-	private void Jump()
+	public void Jump(float force)
 	{
 		rb.linearVelocityY = 0;
-		rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+		rb.AddForce(Vector2.up * force, ForceMode2D.Impulse);
 		jumpRequested = false;
 		isCrouching = false;
 		isGrounded = false;
@@ -140,6 +140,8 @@ public class Player : MonoBehaviour, Hurtable
 
 	public void Update()
 	{
+		if (!GameManager.gameActive) return;
+		
 		//changing the jump to wait for my crouch animation to finish
 		if (jumpAction.WasPressedThisFrame() && isGrounded && !isCrouching && !paralyzed && rb.linearVelocity.y <= 0.1f)
         {

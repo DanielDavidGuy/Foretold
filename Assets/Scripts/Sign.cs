@@ -5,32 +5,26 @@ using UnityEngine;
 public class Sign : InteractObject
 {
     [Header("Dialogue")]
+    [SerializeField] private string speaker = "Prophecy";
     [SerializeField] private string[] dialogue;
     [SerializeField] private float textSpeed = 0.04f;
-
-    [Header("UI")]
-    [SerializeField] private GameObject dialogueBox;
-    [SerializeField] private TMP_Text dialogueText;
+    [SerializeField] private bool oneTime;
 
     protected bool interacting;
     protected bool skipText;
+    protected bool interactedWith;
 
     protected int currentLine;
     protected Coroutine dialogueCoroutine;
 
-    void Start()
-    {
-        dialogueBox = Dialogue.dialogueBoxInstance.gameObject;
-        dialogueText = Dialogue.textboxInstance;
-    }
-
     protected override void OnInteract()
     {
-        if (interacting) return;
         interacting = true;
         currentLine = 0;
-        Time.timeScale = 0f;
-        dialogueBox.SetActive(true);
+        GameManager.setGameActive(false);
+        Dialogue.db.SetActive(true);
+        Dialogue.np.SetActive(true);
+        Dialogue.npText.text = speaker;
         ShowLine();
     }
 
@@ -42,17 +36,17 @@ public class Sign : InteractObject
     protected IEnumerator TypeLine()
     {
         skipText = false;
-        dialogueText.text = "";
+        Dialogue.dbText.text = "";
         string line = dialogue[currentLine];
 
         foreach (char character in line)
         {
             if (skipText)
             {
-                dialogueText.text = line;
+                Dialogue.dbText.text = line;
                 break;
             }
-            dialogueText.text += character;
+            Dialogue.dbText.text += character;
             yield return new WaitForSecondsRealtime(textSpeed);
         }
         dialogueCoroutine = null;
@@ -74,13 +68,18 @@ public class Sign : InteractObject
     protected void EndDialogue()
     {
         interacting = false;
-        dialogueBox.SetActive(false);
-        Time.timeScale = 1f;
+        interactedWith = true;
+        if (oneTime) {
+            tooltip.gameObject.SetActive(false);
+        }
+        Dialogue.db.SetActive(false);
+        Dialogue.np.SetActive(false);
+        GameManager.setGameActive(true);
     }
 
     protected override void Update()
     {
-        if (!interacting) base.Update();
+        if (!(interacting || oneTime && interactedWith)) base.Update();
         else if (interactAction.WasPressedThisFrame())
         {
             if (dialogueCoroutine != null) skipText = true;

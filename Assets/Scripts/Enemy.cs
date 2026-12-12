@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using TMPro;
+using System;
 
 public class Enemy : MonoBehaviour, Hurtable
 {
@@ -22,6 +23,7 @@ public class Enemy : MonoBehaviour, Hurtable
 	public bool paralyzed {get; set;}
 	public Rigidbody2D rb {get; set;}
 	protected bool isGrounded;
+	[NonSerialized] public bool enemyActive;
 
 	[SerializeField] AudioClip enemyDeathAudio;
 
@@ -57,7 +59,7 @@ public class Enemy : MonoBehaviour, Hurtable
 		ClampVelocity();
 	}
 
-	protected virtual void FixedUpdate()
+	protected virtual void EnemyMovement()
 	{
 		CalculateMovement();
 		CheckGrounded();
@@ -87,4 +89,9 @@ public class Enemy : MonoBehaviour, Hurtable
 	{
 		return;
 	}
+
+    void FixedUpdate()
+    {
+        if (enemyActive) EnemyMovement();
+    }
 }

@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static int score;
     public TextMeshProUGUI scoreText;
+    public static bool gameActive = true;
 
     void Start()
     {
@@ -13,5 +14,12 @@ public class GameManager : MonoBehaviour
     void LateUpdate()
     {
         scoreText.text = score.ToString("D8");
+    }
+
+    public static void setGameActive(bool active)
+    {
+        if (active) Time.timeScale = 1f;
+        else Time.timeScale = 0f;
+        gameActive = active;
     }
 }

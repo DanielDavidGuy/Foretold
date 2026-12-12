@@ -3,14 +3,20 @@ using TMPro;
 
 public class Dialogue : MonoBehaviour
 {
-    public static GameObject dialogueBoxInstance;
-    public static TMP_Text textboxInstance;
+    public static GameObject db;
+    public static TMP_Text dbText;
+    public static GameObject np;
+    public static TMP_Text npText;
     [SerializeField] protected GameObject dialogueBox;
     [SerializeField] protected TMP_Text textbox;
+    [SerializeField] protected GameObject nameplate;
+    [SerializeField] protected TMP_Text nameplateText;
 
     void Awake()
     {
-        dialogueBoxInstance = dialogueBox;
-        textboxInstance = textbox;
+        db = dialogueBox;
+        dbText = textbox;
+        np = nameplate;
+        npText = nameplateText;
     }
 }

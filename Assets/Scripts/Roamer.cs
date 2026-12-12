@@ -18,7 +18,7 @@ public class Roamer : Enemy
         else movingDirection = -1;
     }
 
-    protected override void FixedUpdate()
+    protected override void EnemyMovement()
     {
         CheckGrounded();
         if (transform.position.x * movingDirection >= targetX * movingDirection) changeDirection();

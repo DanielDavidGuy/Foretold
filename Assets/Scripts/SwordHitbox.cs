@@ -9,22 +9,18 @@ public class SwordHitbox : MonoBehaviour
 	[SerializeField] public float attackDuration, attackCooldown, knockbackForce;
 	[SerializeField] private Vector2 knockbackAngle;
 	private Vector2 initialLocalOffset;
-	private Vector2 localOffset;
 	private PlayerInput input;
-	private InputAction moveAction, attackAction;
-	private bool canAttack;
+	private InputAction moveAction;
 	private BoxCollider2D collider;
 	private SpriteRenderer spriteRenderer;
 	void Awake()
 	{
 		input = new PlayerInput();
 		moveAction = input.Player.Move;
-		attackAction = input.Player.Attack;
 		initialLocalOffset = transform.localPosition;
 		collider = GetComponent<BoxCollider2D>();
 		spriteRenderer = GetComponent<SpriteRenderer>();
 		Toggle(false);
-		canAttack = true;
 		if (instance == null) instance = this;
 	}
 

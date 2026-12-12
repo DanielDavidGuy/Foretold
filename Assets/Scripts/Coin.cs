@@ -11,6 +11,7 @@ public class Coin : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if (!collision.CompareTag("Player")) return;
         AudioSource.PlayClipAtPoint(coinSound, transform.position);
         ParticleSystem particles = Instantiate(particlePrefab, transform.position, Quaternion.identity);
         var main = particles.main;
