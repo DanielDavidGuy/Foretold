@@ -48,6 +48,7 @@ public class Player : MonoBehaviour, Hurtable
 	protected Coroutine coyoteTimeCoroutine, swordCoroutine;
 
 	Animator Player_animator;
+	[SerializeField] GameObject swordSprite;
 
 	//uses a list as there are multiple audio sounds being used for the player
 	public AudioSource[] audioSources;
@@ -141,7 +142,8 @@ public class Player : MonoBehaviour, Hurtable
 	public void Update()
 	{
 		if (!GameManager.gameActive) return;
-		
+
+        if (!Player.instance.hasSword) { swordSprite.SetActive(false); }
 		//changing the jump to wait for my crouch animation to finish
 		if (jumpAction.WasPressedThisFrame() && isGrounded && !isCrouching && !paralyzed && rb.linearVelocity.y <= 0.1f)
         {
@@ -262,6 +264,7 @@ public class Player : MonoBehaviour, Hurtable
 		canAttack = false;
 		swordHitbox.Toggle(true);
 		Player_animator.SetTrigger("Attack");
+		swordSprite.SetActive(true);
 		yield return new WaitForSeconds(swordHitbox.attackDuration);
 		swordHitbox.Toggle(false);
 		yield return new WaitForSeconds(swordHitbox.attackCooldown - swordHitbox.attackDuration);
