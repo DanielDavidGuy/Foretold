@@ -9,6 +9,7 @@ public class Sign : InteractObject
     [SerializeField] private string[] dialogue;
     [SerializeField] private float textSpeed = 0.04f;
     [SerializeField] private bool oneTime;
+    [SerializeField] private bool triggersEndSequence;
 
     protected bool interacting;
     protected bool skipText;
@@ -75,6 +76,11 @@ public class Sign : InteractObject
         Dialogue.db.SetActive(false);
         Dialogue.np.SetActive(false);
         GameManager.setGameActive(true);
+        if (triggersEndSequence) {
+            StartCoroutine(GameManager.instance.endSequence());
+            playerInRange = false;
+        }
+        else if (oneTime) Destroy(gameObject);
     }
 
     protected override void Update()
