@@ -253,6 +253,7 @@ public class Player : MonoBehaviour, Hurtable
 		paralyzed = false;
 		canTakeDamage = true;
 		canAttack = true;
+		friction = 5f;
 		swordHitbox.Toggle(false);
 	}
 
