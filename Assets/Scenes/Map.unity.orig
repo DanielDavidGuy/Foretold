@@ -147778,6 +147778,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Tintable
   spriteRenderer: {fileID: 0}
   tilemap: {fileID: 0}
+  originalColor:
+    r: 0
+    g: 0
+    b: 0
+    a: 0
 --- !u!1001 &367764976
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -150546,6 +150551,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+<<<<<<< HEAD
+=======
+    - target: {fileID: 829041814533674945, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9984049
+      objectReference: {fileID: 0}
+    - target: {fileID: 829041814533674945, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0564591
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046643646699817857, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.96216124
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046643646699817857, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27248076
+      objectReference: {fileID: 0}
+    - target: {fileID: 1857533042600607177, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: attackDuration
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2947418154383384894, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9995788
+      objectReference: {fileID: 0}
+    - target: {fileID: 2947418154383384894, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.029023495
+      objectReference: {fileID: 0}
+>>>>>>> bfdc9db37a1616f0428a99ef28981f7e0e290ca3
     - target: {fileID: 3716018073368012800, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.9532412
@@ -150614,6 +150650,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+<<<<<<< HEAD
+=======
+    - target: {fileID: 8638300489403440395, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99989927
+      objectReference: {fileID: 0}
+    - target: {fileID: 8638300489403440395, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.014195495
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: hasSword
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: maxSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: jumpForce
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
+      propertyPath: hasAirDash
+      value: 0
+      objectReference: {fileID: 0}
+>>>>>>> bfdc9db37a1616f0428a99ef28981f7e0e290ca3
     - target: {fileID: 8804391710489844259, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       propertyPath: swordSprite
       value: 
@@ -150624,17 +150687,10 @@ PrefabInstance:
       objectReference: {fileID: 2041006481}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-<<<<<<< HEAD
-    m_AddedGameObjects: []
-=======
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5904290937299249172, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1678516847}
     - targetCorrespondingSourceObject: {fileID: 4755475737483333338, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1758202856}
->>>>>>> c7478d7dbde0c989027b7befc74f3330135bcf99
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c1038918970c48e5af08dac3e96e66f, type: 3}
 --- !u!1001 &480827094
@@ -182732,6 +182788,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a43c38493af4487b9a75091b7425d3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenTint
+  tilemaps:
+  - {fileID: 366001164}
+  transitionDuration: 2
 --- !u!4 &1723492467
 Transform:
   m_ObjectHideFlags: 0
@@ -195558,6 +195617,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1723492467}
   - {fileID: 1534232739}
   - {fileID: 619394802}
   - {fileID: 1126419755}
@@ -195593,5 +195653,4 @@ SceneRoots:
   - {fileID: 1552456309}
   - {fileID: 431220192}
   - {fileID: 1072138256}
-  - {fileID: 1723492467}
   - {fileID: 1372252218}

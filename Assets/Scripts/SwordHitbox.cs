@@ -37,7 +37,7 @@ public class SwordHitbox : MonoBehaviour
 	public void Toggle(bool on)
 	{
 		collider.enabled = on;
-		// spriteRenderer.enabled = on;
+		spriteRenderer.enabled = on;
 	}
 
 	void Update()

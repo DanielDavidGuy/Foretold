@@ -1,16 +1,20 @@
+using System;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public abstract class Gem : InteractObject
 {
+    [SerializeField] protected AudioClip pickupSound;
     [SerializeField] protected ParticleSystem particlePrefab;
     [SerializeField] protected Color particleColor;
+    [SerializeField] protected String[] pickupDescription;
     
     //calls player script of collecting gem
     void CollectGem()
     {
         Player.instance.equipGem(this);
+        AudioSource.PlayClipAtPoint(pickupSound, transform.position, 1f);
         ParticleSystem particles = Instantiate(particlePrefab, transform.position, Quaternion.identity);
         var main = particles.main;
         main.startColor = particleColor;

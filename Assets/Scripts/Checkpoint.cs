@@ -35,13 +35,21 @@ public class Checkpoint : InteractObject
     protected IEnumerator RespawnPlayerCoroutine(float respawnTime)
     {
         Player.instance.gameObject.SetActive(false);
+
         yield return new WaitForSeconds(respawnTime);
-        Player.instance.transform.position = gameObject.transform.position;
+
         Player.instance.gameObject.SetActive(true);
+        Player.instance.transform.position = transform.position;
+
         Player.instance.RespawnStats();
-		CameraBoundToPlayer.instance.manualUpdate();
-		yield return new WaitForSeconds(0.2f);
-        ParticleSystem particles = Instantiate(particlePrefab, transform.position, Quaternion.identity);
+        CameraBoundToPlayer.instance.manualUpdate();
+
+        yield return new WaitForSeconds(0.2f);
+
+        ParticleSystem particles = Instantiate(
+            particlePrefab, transform.position, Quaternion.identity
+        );
+
         var main = particles.main;
         main.startColor = particleColor;
     }
