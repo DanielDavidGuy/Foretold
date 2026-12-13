@@ -194924,13 +194924,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: Checkpoint (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1556363549770069231, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -2085297131118140966, guid: 9e4896fc980b92741b302098805bd867, type: 3}
+    - target: {fileID: 2565325540430610868, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2565325540430610868, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2565325540430610868, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.14
+      objectReference: {fileID: 0}
     - target: {fileID: 6480387432154046993, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 81.15
       objectReference: {fileID: 0}
     - target: {fileID: 6480387432154046993, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.99
+      value: 24.584
       objectReference: {fileID: 0}
     - target: {fileID: 6480387432154046993, guid: 62ae7a4fe2c91426bb2e8ed712ea326b, type: 3}
       propertyPath: m_LocalPosition.z
